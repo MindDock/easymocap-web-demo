@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: #05060d;
+    color: #e2e6f5;
+  }
+  body {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .text-shadow-neon-cyan {
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+  }
+  .text-shadow-neon-magenta {
+    text-shadow: 0 0 12px rgba(255, 61, 240, 0.6);
+  }
+  .gridlines {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .scanline {
+    position: relative;
+  }
+  .scanline::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 240, 255, 0.06) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+    animation: scan 5s linear infinite;
+  }
+}
